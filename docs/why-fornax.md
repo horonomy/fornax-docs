@@ -43,6 +43,14 @@ second LLM to guess whether the first one is lying. It:
   not another model guessing.
 - Not a trust score. There is no single number — a finding is one of five
   explicit states, always with a rationale attached.
+- Not a window into the model's private reasoning. The Claude Code and Codex
+  adapters do not read the model's chain of thought. Fornax records what the
+  session left observable (tool calls, their results, the agent's final
+  message) and checks what the agent *said* against that. The Claude Code
+  adapter takes the final message from text blocks only, and the Codex
+  adapter ignores `Reasoning` items. To see which signals a session actually
+  exposed, run `fornax capabilities <SESSION>` (see
+  [Capabilities](./capabilities.md)).
 - Not a cloud service you have to trust with your code. The local critical
   path — capture, verify, status line, dashboard — has no cloud dependency.
   Cloud sync is opt-in and off by default (see
@@ -67,6 +75,10 @@ off:
 - You maintain a repo other people's agents touch, and want an
   agent-neutral, evidence-backed record of what actually happened in a
   session, not just what got summarized in a PR description.
+- An agent says "fixed" or "tests pass" and you want to see the proof
+  behind that sentence, not the model's reasoning for it: run
+  `fornax status` for the verdict, then `fornax detail` for the claim, the
+  evidence and the rationale (or open the local dashboard at `/dashboard`).
 - You're evaluating whether a specific agent/model/adapter combination
   narrates its own work accurately, before relying on it unsupervised.
 - You want to hand a session's evidence to a teammate or a sync target
