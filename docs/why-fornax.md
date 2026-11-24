@@ -43,14 +43,14 @@ second LLM to guess whether the first one is lying. It:
   not another model guessing.
 - Not a trust score. There is no single number — a finding is one of five
   explicit states, always with a rationale attached.
-- Not a window into the model's private reasoning. The Claude Code and Codex adapters do not read
-  the model's chain of thought. Fornax records what the session left
-  observable (tool calls, their results, the agent's final message) and
-  checks what the agent *said* against that. The Claude Code adapter takes
-  the agent's final message from text blocks only, and the Codex adapter
-  ignores `Reasoning` items. To
-  see which signals a session actually exposed, run
-  `fornax capabilities <SESSION>` (see [Capabilities](./capabilities.md)).
+- Not a window into the model's private reasoning. The Claude Code and Codex
+  adapters do not read the model's chain of thought. Fornax records what the
+  session left observable (tool calls, their results, the agent's final
+  message) and checks what the agent *said* against that. The Claude Code
+  adapter takes the final message from text blocks only, and the Codex
+  adapter ignores `Reasoning` items. To see which signals a session actually
+  exposed, run `fornax capabilities <SESSION>` (see
+  [Capabilities](./capabilities.md)).
 - Not a cloud service you have to trust with your code. The local critical
   path — capture, verify, status line, dashboard — has no cloud dependency.
   Cloud sync is opt-in and off by default (see
