@@ -95,9 +95,12 @@ off:
   evidence for objectively-checkable classes (test/build/exit-code/file
   state), not architectural taste. See
   [Claims, Evidence & Findings](./concepts.md) for exactly what's checked.
-- You need a hosted, always-on team dashboard, shared policy administration,
-  or enterprise governance today — none of that is built yet (see Maturity
-  below); the local daemon + CLI + dashboard is the whole current product.
+- You need a finished hosted team dashboard with single sign-on, shared policy
+  administration, or enterprise governance today. A Beta hosted dashboard
+  exists, opt-in and signed into with a device credential (see
+  [Quick start](./quick-start.md), step 5), but single sign-on is not built and
+  the rest is not generally available (see Maturity below). Everything else in
+  this documentation runs on the local daemon + CLI + dashboard.
 - You need symmetric guarantees across every agent runtime — Codex's
   adapter tails transcripts rather than using hooks and currently only
   confirms a *success* heuristic reliably (see
@@ -118,7 +121,8 @@ off:
 | Tamper-evident audit ledger, compliance reporting, SIEM delivery | **SHIPPED** — `v0.0.7`, real complete release |
 | Epistemic Contracts, adaptive verification budgets, adversarial evidence hardening, self-integrity/formal checks, proof-carrying delegation, multi-agent trust, shadow execution, assurance cases, meta-verification, Agent Evidence Protocol | **SHIPPED, with 3 disclosed gaps** — `v0.0.8`, real release; readiness-gate verdict was CONTINUE, not a clean pass (see [Epistemic Contracts](./epistemic-contracts.md) onward for the honest per-feature detail) |
 | Federated calibration across organizations | **RESEARCHED, NOT SHIPPED** — `v0.0.8` research finding concluded narrow/defer: the mechanism works on synthetic data, but no real multi-tenant demand or Gold Corpus data exists yet to justify shipping it |
-| Cloud team dashboard, shared policy administration, enterprise governance, BYOC/self-host beyond the local daemon | **NOT IMPLEMENTED** — described as a long-term direction in the product thesis, not started |
+| Hosted Beta dashboard (opt-in cloud sync) | **BETA** — opt-in and off by default; self-service device registration is live and you sign in with a device credential (see [Quick start](./quick-start.md), step 5) |
+| Single sign-on, shared policy administration and enterprise governance as a finished hosted product, BYOC/self-host beyond the local daemon | **NOT GENERALLY AVAILABLE** — the hosted app has screens for policies, members, teams and fleet health behind the device credential, and says single sign-on will replace it; BYOC/self-host is not built |
 
 See [Start here: scenarios](./scenarios.md) for the shortest path to trying
 this yourself.
