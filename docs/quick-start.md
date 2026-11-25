@@ -130,6 +130,11 @@ registration is live:
   operator involved. See the [hosted findings dashboard](https://fornax.horo.run)
   (the SaaS app boundary, not this docs site's own canonical host) to
   inspect what synced.
+- The hosted app's sign-in screen takes either an organization slug (single
+  sign-on through your identity provider) or a pasted device credential, which
+  the app labels a temporary fallback. Its data API returns HTTP 401 to any
+  request without a credential. Registration and single sign-on have not been
+  independently re-verified end to end for this page.
 
 If you just want to evaluate Fornax's core loop, you can stop at step 4 —
 Beta cloud sync adds a hosted dashboard on top, it doesn't change anything
