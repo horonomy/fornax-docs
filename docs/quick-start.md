@@ -10,7 +10,7 @@ the same local path used to validate Fornax's core loop (FORNX-34).
 
 ## Prerequisites
 
-- Rust (stable) and Cargo — `rustc --version` should print something.
+- Rust 1.85 or newer and Cargo — check with `rustc --version`.
 - macOS or Linux (Fornax uses a Unix Domain Socket for adapter → daemon
   transport; there is no Windows support).
 - Claude Code, if you want to see live findings from a real session (Codex
@@ -20,12 +20,8 @@ the same local path used to validate Fornax's core loop (FORNX-34).
 
 ## 1. Get the binaries
 
-Fastest path: download the prebuilt archive from the
-[latest GitHub Release](https://github.com/horonomy/fornax-core/releases/latest)
-(macOS/Linux; no Windows build) and extract it — see
-[Installation](./installation.md) for the full binary list and checksum
-verification. The commands below assume you built from source instead;
-substitute the extracted archive's path if you downloaded a release.
+Fornax is built from source; there are no prebuilt binaries yet — see
+[Installation](./installation.md) for the full binary list.
 
 ```bash
 git clone https://github.com/horonomy/fornax-core.git
