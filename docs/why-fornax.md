@@ -43,6 +43,14 @@ second LLM to guess whether the first one is lying. It:
   not another model guessing.
 - Not a trust score. There is no single number — a finding is one of five
   explicit states, always with a rationale attached.
+- Not a window into the model's private reasoning. The Claude Code and Codex
+  adapters do not read the model's chain of thought. Fornax records what the
+  session left observable (tool calls, their results, the agent's final
+  message) and checks what the agent *said* against that. The Claude Code
+  adapter takes the final message from text blocks only, and the Codex
+  adapter ignores `Reasoning` items. To see which signals a session actually
+  exposed, run `fornax capabilities <SESSION>` (see
+  [Capabilities](./capabilities.md)).
 - Not a cloud service you have to trust with your code. The local critical
   path — capture, verify, status line, dashboard — has no cloud dependency.
   Cloud sync is opt-in and off by default (see
@@ -67,6 +75,10 @@ off:
 - You maintain a repo other people's agents touch, and want an
   agent-neutral, evidence-backed record of what actually happened in a
   session, not just what got summarized in a PR description.
+- An agent says "fixed" or "tests pass" and you want to see the proof
+  behind that sentence, not the model's reasoning for it: run
+  `fornax status` for the verdict, then `fornax detail` for the claim, the
+  evidence and the rationale (or open the local dashboard at `/dashboard`).
 - You're evaluating whether a specific agent/model/adapter combination
   narrates its own work accurately, before relying on it unsupervised.
 - You want to hand a session's evidence to a teammate or a sync target
@@ -83,9 +95,13 @@ off:
   evidence for objectively-checkable classes (test/build/exit-code/file
   state), not architectural taste. See
   [Claims, Evidence & Findings](./concepts.md) for exactly what's checked.
-- You need a hosted, always-on team dashboard, shared policy administration,
-  or enterprise governance today — none of that is built yet (see Maturity
-  below); the local daemon + CLI + dashboard is the whole current product.
+- You need a finished hosted team dashboard with single sign-on, shared policy
+  administration, or enterprise governance today. A Beta hosted dashboard
+  exists, opt-in, and its sign-in screen offers single sign-on by organization
+  slug or a pasted device credential (see [Quick start](./quick-start.md),
+  step 5), but single sign-on has not been verified here and the rest is not
+  generally available (see Maturity below). Everything else in
+  this documentation runs on the local daemon + CLI + dashboard.
 - You need symmetric guarantees across every agent runtime — Codex's
   adapter tails transcripts rather than using hooks and currently only
   confirms a *success* heuristic reliably (see
@@ -97,16 +113,17 @@ off:
 
 | Capability | Status |
 |---|---|
-| `fornax status` / `fornax detail`, Claude Code adapter, Codex adapter, `export-spool` | **SHIPPED** — `v0.0.1`, on the public `main` branch today |
+| `fornax status` / `fornax detail`, Claude Code adapter, Codex adapter, `export-spool` | **SHIPPED** — available since `v0.0.1` |
 | `fornax capabilities`, `install-claude`/`install-codex` CLI installers | **SHIPPED**, `v0.0.3` line |
 | OpenCode adapter | **PARTIAL** — real, `v0.0.3` line, narrower event coverage, manual setup only (see [OpenCode integration](./opencode-integration.md)) |
 | `evidence-graph`, `fusion`, `decision`, `judge` | **SHIPPED** — `v0.0.4`, Developer Preview (see [Evidence graph](./evidence-graph.md), [Fusion & decision](./fusion-and-decision.md), [Semantic judge](./semantic-judge.md)) |
 | `reliability`/drift, `experiment` (counterfactual verification), causal provenance | **SHIPPED** — `v0.0.5`, Developer Preview (see [Reliability](./reliability.md), [Experiments](./experiment.md)) |
-| Enterprise policy & fleet deployment | **SHIPPED** — `v0.0.6`, real complete release |
+| Enterprise policy & fleet deployment | **SHIPPED** — `v0.0.6`: signed policy distribution and resolution. A local egress profile (a corporate local-only mode and consented, metadata-only personal uploads) is in development for `v0.0.9`, which is not released yet; a signed policy's `egress.*` field is not yet folded into that decision — see [Privacy & Redaction](./privacy-redaction.md) |
 | Tamper-evident audit ledger, compliance reporting, SIEM delivery | **SHIPPED** — `v0.0.7`, real complete release |
-| Epistemic Contracts, adaptive verification budgets, adversarial evidence hardening, self-integrity/formal checks, proof-carrying delegation, multi-agent trust, shadow execution, assurance cases, meta-verification, Agent Evidence Protocol | **SHIPPED, with 3 disclosed gaps** — `v0.0.8`, real release; readiness-gate verdict was CONTINUE, not a clean pass (see [Epistemic Contracts](./epistemic-contracts.md) onward for the honest per-feature detail) |
+| Epistemic Contracts, adaptive verification budgets, adversarial evidence hardening, self-integrity/formal checks, proof-carrying delegation, multi-agent trust, shadow execution, assurance cases, meta-verification, Agent Evidence Protocol | **SHIPPED, with 3 disclosed gaps** — `v0.0.8`, a GitHub pre-release (Developer Preview, not the latest stable release); readiness-gate verdict was CONTINUE, not a clean pass (see [Epistemic Contracts](./epistemic-contracts.md) onward for the honest per-feature detail) |
 | Federated calibration across organizations | **RESEARCHED, NOT SHIPPED** — `v0.0.8` research finding concluded narrow/defer: the mechanism works on synthetic data, but no real multi-tenant demand or Gold Corpus data exists yet to justify shipping it |
-| Cloud team dashboard, shared policy administration, enterprise governance, BYOC/self-host beyond the local daemon | **NOT IMPLEMENTED** — described as a long-term direction in the product thesis, not started |
+| Hosted Beta dashboard (opt-in cloud sync) | **BETA** — opt-in and off by default. The hosted app is a web page that anyone can open, but its findings, devices and sessions endpoints answer HTTP 401 to a request without a credential, so no data is returned without an account or a device credential. Self-service device registration is described in [Quick start](./quick-start.md), step 5; it has not been independently re-verified end to end |
+| Single sign-on, shared policy administration and enterprise governance as a finished hosted product, BYOC/self-host beyond the local daemon | **NOT GENERALLY AVAILABLE** — the hosted app has screens for policies, members, teams and fleet health. Its sign-in screen offers single sign-on by organization slug and, as a fallback, a pasted device credential that the app itself labels temporary. Whether single sign-on works for a given organization has not been verified here; BYOC/self-host is not built |
 
 See [Start here: scenarios](./scenarios.md) for the shortest path to trying
 this yourself.

@@ -5,8 +5,8 @@ sidebar_position: 9
 
 # Configuration
 
-Fornax v0.0.1 is configured entirely through environment variables — there
-is no config file yet.
+The Fornax runtime is configured through the environment variables below;
+there is no general configuration file.
 
 ## Environment variables
 
@@ -32,7 +32,7 @@ FORNAX_HTTP_PORT=4318 fornax status
 
 There is no policy file for redaction rules, no per-project allowlist for
 cloud sync, and no way to add a custom verifier without writing Rust and
-rebuilding — all deliberate v0.0.1 scope cuts (ADR 0001, D6: no
+rebuilding — all deliberate scope cuts (ADR 0001, D6: no
 infrastructure without measured need). If you need one of these, check
 whether a Jira ticket already tracks it before assuming it's missing by
 oversight.

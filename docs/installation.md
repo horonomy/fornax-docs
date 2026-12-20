@@ -5,20 +5,15 @@ sidebar_position: 4
 
 # Installation
 
-There is no published crate or package manager release yet, but prebuilt
-binaries are published on every
-[GitHub Release](https://github.com/horonomy/fornax-core/releases) as of
-v0.0.4 — you don't need Cargo or a full workspace build just to try Fornax.
+There is no published crate, package-manager release or prebuilt binary
+yet. The [GitHub Releases](https://github.com/horonomy/fornax-core/releases)
+page attaches only a `SHA256SUMS.txt` checksum file, so you build Fornax from
+source. It runs on macOS or Linux (the adapters talk to the daemon over a
+Unix domain socket); there is no Windows support.
 
-## Option A: download a release binary (fastest)
+## Build the workspace from source
 
-Download the archive for the
-[latest release](https://github.com/horonomy/fornax-core/releases/latest)
-(macOS and Linux; there is no Windows build), verify it against the
-release's `SHA256SUMS.txt`, and extract it. This gives you the same
-binaries described below without a Rust toolchain or a full `cargo build`.
-
-## Option B: build the workspace from source
+You need Rust 1.85 or newer (`rustc --version`).
 
 ```bash
 git clone https://github.com/horonomy/fornax-core.git
@@ -26,8 +21,7 @@ cd fornax-core
 cargo build --workspace --release
 ```
 
-Either option produces the same binaries, under `target/release/` if built
-from source, or in the extracted archive if downloaded:
+The build produces these binaries under `target/release/`:
 
 | Binary | Crate | Purpose |
 |---|---|---|

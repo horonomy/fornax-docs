@@ -10,9 +10,9 @@ the same local path used to validate Fornax's core loop (FORNX-34).
 
 ## Prerequisites
 
-- Rust (stable) and Cargo — `rustc --version` should print something.
+- Rust 1.85 or newer and Cargo — check with `rustc --version`.
 - macOS or Linux (Fornax uses a Unix Domain Socket for adapter → daemon
-  transport; there is no Windows support in v0.0.1).
+  transport; there is no Windows support).
 - Claude Code, if you want to see live findings from a real session (Codex
   works too — see [Codex integration](./codex-integration.md) — and so
   does OpenCode, with narrower event coverage and manual setup — see
@@ -20,12 +20,8 @@ the same local path used to validate Fornax's core loop (FORNX-34).
 
 ## 1. Get the binaries
 
-Fastest path: download the prebuilt archive from the
-[latest GitHub Release](https://github.com/horonomy/fornax-core/releases/latest)
-(macOS/Linux; no Windows build) and extract it — see
-[Installation](./installation.md) for the full binary list and checksum
-verification. The commands below assume you built from source instead;
-substitute the extracted archive's path if you downloaded a release.
+Fornax is built from source; there are no prebuilt binaries yet — see
+[Installation](./installation.md) for the full binary list.
 
 ```bash
 git clone https://github.com/horonomy/fornax-core.git
@@ -36,8 +32,8 @@ cargo build --workspace
 Expected output ends with something like:
 
 ```
-   Compiling fornax-daemon v0.0.1 (.../fornax-core/crates/fornax-daemon)
-   Compiling fornax-cli v0.0.1 (.../fornax-core/crates/fornax-cli)
+   Compiling fornax-daemon v<version> (.../fornax-core/crates/fornax-daemon)
+   Compiling fornax-cli v<version> (.../fornax-core/crates/fornax-cli)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.34s
 ```
 
@@ -134,6 +130,11 @@ registration is live:
   operator involved. See the [hosted findings dashboard](https://fornax.horo.run)
   (the SaaS app boundary, not this docs site's own canonical host) to
   inspect what synced.
+- The hosted app's sign-in screen takes either an organization slug (single
+  sign-on through your identity provider) or a pasted device credential, which
+  the app labels a temporary fallback. Its findings, devices and sessions
+  endpoints return HTTP 401 to a request without a credential. Registration and single sign-on have not been
+  independently re-verified end to end for this page.
 
 If you just want to evaluate Fornax's core loop, you can stop at step 4 —
 Beta cloud sync adds a hosted dashboard on top, it doesn't change anything
